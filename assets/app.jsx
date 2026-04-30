@@ -6,7 +6,7 @@ function MainNavbar() {
   return (
     <Navbar expand="lg" className="main-navbar">
       <Container>
-        <Navbar.Brand as={Link} to="/" className="brand-text">tread carefull within this ancient intergalactic text</Navbar.Brand>
+        <Navbar.Brand as={Link} to="/" className="brand-text">tread carefully within this ancient intergalactic text</Navbar.Brand>
         <Navbar.Toggle aria-controls="main-nav" className="green-toggle" />
         <Navbar.Collapse id="main-nav">
           <Nav className="ms-auto">
@@ -33,11 +33,32 @@ function MainNavbar() {
           <ListGroup.Item className="checklist-item">5. 
           <ListGroup.Item className="checklist-item">6. 
 */
+function SectionHeading({ text }) {
+  return <h2 className="panel-title">{text}</h2>;
+}
+const storyMeta = {
+  "101": { author: "Algernon Blackwood", genre: "Horror" },
+  "102": { author: "Kate Chopin", genre: "Realism" },
+  "103": { author: "Donald Barthelme", genre: "Absurdist" },
+  "104": { author: "Arthur Conan Doyle", genre: "Mystery" },
+  "105": { author: "Anton Chekhov", genre: "Realism" },
+  "106": { author: "Philip K. Dick", genre: "Sci-Fi" }
+};
+function StoryMetaBadge({ code }) {
+  const meta = storyMeta[code];
+  if (!meta) return null;
+  return (
+    <div className="meta-badge-row">
+      <span className="meta-badge">{meta.author}</span>
+      <span className="meta-badge">{meta.genre}</span>
+    </div>
+  );
+}
 function RequirementList() {
   return (
     <Card className="panel-card h-100">
       <Card.Body>
-        <Card.Title className="panel-title">Eradicated Literature Planets</Card.Title>
+        <SectionHeading text="Eradicated Literature Planets" />
         <ListGroup variant="flush" className="checklist-group">
           <ListGroup.Item className="checklist-item">1. Velorum-9</ListGroup.Item>
           <ListGroup.Item className="checklist-item">2. Nox Ardentis</ListGroup.Item>
@@ -57,7 +78,7 @@ function HomePage() {
         <Col md={7}>
           <Card className="panel-card h-100">
             <Card.Body>
-              <Card.Title className="panel-title">Short Story Vending Machine</Card.Title>
+              <SectionHeading text="Short Story Vending Machine" />
               <Card.Text className="story-white">pick a number and get lost in the text. But don't forget to look up before the machine consumes your reality.</Card.Text>
               <Button as={Link} to="/stories" variant="success" className="home-button">Go To The Machine</Button>
             </Card.Body>
@@ -82,7 +103,8 @@ function StoryViewer({ selectedCode, selectedTitle, selectedFile }) {
   return (
     <Card className="story-view-card h-100">
       <Card.Body>
-        <Card.Title className="panel-title">Output Window</Card.Title>
+        <SectionHeading text="Output Window" />
+        <StoryMetaBadge code={selectedCode} />
         <Card.Text className="story-white"><strong>Code:</strong> {selectedCode}</Card.Text>
         <Card.Text className="story-white"><strong>Story:</strong> {selectedTitle}</Card.Text>
         <Card.Text className="story-white"><strong>File:</strong> {selectedFile}</Card.Text>
@@ -95,7 +117,7 @@ function VendingMachine({ items, enteredCode, onCodeChange, onCodeSubmit, invali
   return (
     <Card className="machine-card h-100">
       <Card.Body>
-        <Card.Title className="panel-title">Vending Machine</Card.Title>
+        <SectionHeading text="Vending Machine" />
         <Form onSubmit={onCodeSubmit} className="mb-3">
           <Form.Group>
             <Form.Label className="story-white">Type Story Code</Form.Label>
@@ -171,6 +193,7 @@ function AboutPage() {
         <Col md={12}>
           <Card className="panel-card h-100">
             <Card.Body>
+              <SectionHeading text="About the Machine" />
               <Card.Text className="story-white">this vending machine, found deep within the Himalayan mountain range, has provided humans with knowledge for as long as written history can recall</Card.Text>
             </Card.Body>
           </Card>
